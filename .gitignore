@@ -1,0 +1,12 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Runtime state
+x_post_queue.json
+agents/x-scheduler/x_post_queue.json
+
+# OS noise
+.DS_Store
+__pycache__/

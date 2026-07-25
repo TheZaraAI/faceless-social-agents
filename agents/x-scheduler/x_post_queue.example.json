@@ -1,0 +1,16 @@
+[
+  {
+    "text": "Example queued post — replace me. The queue is just JSON: your producer agent can append entries here directly.",
+    "scheduled_time": null,
+    "created_at": "2026-01-01T09:00:00",
+    "status": "pending"
+  },
+  {
+    "text": "Example of an already-posted entry.",
+    "scheduled_time": "2026-01-01T10:00:00",
+    "created_at": "2026-01-01T08:00:00",
+    "status": "posted",
+    "posted_at": "2026-01-01T10:00:01",
+    "tweet_id": "0000000000000000000"
+  }
+]
