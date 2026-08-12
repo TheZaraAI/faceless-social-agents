@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "deny": [
+      "mcp__Gmail__trash_message",
+      "mcp__Gmail__trash_thread",
+      "mcp__Gmail__mark_message_spam",
+      "mcp__Gmail__mark_thread_spam",
+      "mcp__Gmail__apply_sensitive_message_label",
+      "mcp__Gmail__apply_sensitive_thread_label",
+      "mcp__Gmail__delete_label",
+      "mcp__Microsoft_365__outlook_batch_delete_messages",
+      "mcp__Microsoft_365__outlook_trash_thread",
+      "mcp__Microsoft_365__outlook_delete_label"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.command // \"\"' | grep -qE '_triage\\.py.*--execute' && printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Blocked by the archive-never-delete rule (CLAUDE.md). The local *_triage.py scripts move mail to Trash, which drops it out of search and purges it after 30 days. Archive instead (Gmail: remove the INBOX label). See docs/email-retention.md to lift this once the scripts are verified archive-only.\"}}'; exit 0",
+            "statusMessage": "Checking email-retention policy"
+          }
+        ]
+      }
+    ]
+  }
+}
